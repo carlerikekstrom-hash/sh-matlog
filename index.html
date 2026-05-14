@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d1b2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SH Materials">
+<title>Swedish Hammer | Material Log</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:        #0d1b2a;
+  --navy-mid:    #162436;
+  --navy-light:  #1e3448;
+  --teal:        #2a8a7a;
+  --teal-light:  #3ab89e;
+  --teal-dim:    #1a5a4e;
+  --gold:        #c9a84c;
+  --white:       #f5f2ec;
+  --gray:        #8a9aaa;
+  --gray-light:  #b0bec5;
+  --red:         #e74c3c;
+  --green:       #27ae60;
+  --border:      rgba(42,138,122,0.2);
+  --border-strong: rgba(42,138,122,0.45);
+  --radius:      8px;
+  --shadow:      0 4px 24px rgba(0,0,0,0.4);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body { background: var(--navy); color: var(--white); font-family: 'Barlow', sans-serif; font-size: 14px; min-height: 100vh; }
+
+/* ── TOPBAR ── */
+.topbar { background: var(--navy-mid); border-bottom: 3px solid var(--teal); padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 8px; }
+.topbar-brand { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--teal-light); letter-spacing: 2px; }
+.topbar-sub { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gray); }
+.topbar-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ── TABS ── */
+.tabs { display: flex; background: var(--navy-mid); border-bottom: 1px solid var(--border); }
+.tab { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 10px 18px; cursor: pointer; color: var(--gray); border-bottom: 3px solid transparent; transition: all 0.2s; border: none; background: none; }
+.tab:hover { color: var(--teal-light); }
+.tab.active { color: var(--teal-light); border-bottom: 3px solid var(--teal-light); }
+
+/* ── MAIN ── */
+.main { max-width: 720px; margin: 0 auto; padding: 16px 16px 60px; }
+
+/* ── CARDS ── */
+.card { background: var(--navy-mid); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
+.card-title { font-family: 'Bebas Neue', sans-serif; font-size: 15px; color: var(--teal-light); letter-spacing: 1.5px; margin-bottom: 12px; }
+
+/* ── SECTION LABEL ── */
+.section-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--teal-dim); display: flex; align-items: center; gap: 8px; margin: 16px 0 10px; }
+.section-label::after { content: ''; flex: 1; border-top: 1px solid var(--border); }
+
+/* ── FORM ── */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.form-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.full { grid-column: 1 / -1; }
+label { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray); margin-bottom: 4px; }
+input, select, textarea { width: 100%; background: var(--navy); border: 1px solid var(--border-strong); border-radius: var(--radius); color: var(--white); font-family: 'Barlow', sans-serif; font-size: 14px; padding: 9px 11px; outline: none; transition: border-color 0.2s; -webkit-appearance: none; }
+input:focus, select:focus, textarea:focus { border-color: var(--teal-light); }
+select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a9aaa' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 11px center; padding-right: 30px; }
+select option { background: var(--navy-mid); }
+textarea { resize: vertical; min-height: 60px; line-height: 1.5; }
+.price-wrap { position: relative; }
+.price-wrap::before { content: '$'; position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--teal-light); font-weight: 600; }
+.price-wrap input { padding-left: 22px; }
+
+/* ── RECEIPT CAPTURE ── */
+.receipt-btns { display: flex; gap: 8px; margin-bottom: 8px; }
+.receipt-btn { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 8px 14px; border-radius: var(--radius); border: 1px solid var(--border-strong); background: var(--navy); color: var(--gray); cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 6px; }
+.receipt-btn:hover { border-color: var(--teal-light); color: var(--teal-light); }
+.receipt-btn.has-data { border-color: var(--teal); color: var(--teal-light); background: rgba(42,138,122,0.1); }
+.receipt-preview { width: 100%; max-height: 180px; object-fit: contain; border-radius: var(--radius); background: var(--navy); border: 1px solid var(--border); display: none; margin-top: 6px; }
+.receipt-preview.show { display: block; }
+
+/* ── BUTTONS ── */
+.btn { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 9px 16px; border-radius: var(--radius); border: none; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+.btn-teal { background: var(--teal); color: #fff; }
+.btn-teal:hover { background: var(--teal-light); }
+.btn-teal:active { transform: scale(0.98); }
+.btn-outline { background: transparent; color: var(--teal-light); border: 1px solid var(--teal); }
+.btn-outline:hover { background: rgba(42,138,122,0.1); }
+.btn-ghost { background: var(--navy-light); color: var(--gray-light); border: 1px solid rgba(255,255,255,0.08); }
+.btn-ghost:hover { color: var(--white); }
+.btn-danger { background: transparent; color: var(--red); border: 1px solid rgba(231,76,60,0.3); }
+.btn-danger:hover { background: rgba(231,76,60,0.08); }
+.btn-sm { padding: 5px 10px; font-size: 11px; }
+.btn-full { width: 100%; display: block; text-align: center; }
+.btn-row { display: flex; gap: 8px; }
+.btn-row .btn { flex: 1; }
+
+/* ── MARKUP CALC ── */
+.markup-block { background: rgba(42,138,122,0.07); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; margin-top: 10px; }
+.markup-row { display: flex; justify-content: space-between; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; padding: 3px 0; color: var(--gray-light); }
+.markup-row.total { border-top: 1px solid var(--border-strong); margin-top: 6px; padding-top: 8px; font-size: 16px; font-family: 'Bebas Neue', sans-serif; color: var(--teal-light); letter-spacing: 1px; }
+
+/* ── ENTRY LIST ── */
+.entry-list { display: flex; flex-direction: column; gap: 8px; }
+.entry-card { background: var(--navy-mid); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; display: flex; align-items: flex-start; gap: 12px; transition: border-color 0.15s; }
+.entry-card:hover { border-color: var(--border-strong); }
+.entry-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+.entry-body { flex: 1; min-width: 0; }
+.entry-item { font-size: 14px; font-weight: 600; color: var(--white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.entry-meta { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; color: var(--gray); letter-spacing: 0.5px; margin-top: 2px; }
+.entry-job { display: inline-block; background: rgba(42,138,122,0.12); border: 1px solid var(--border); color: var(--teal-light); font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 1px 7px; border-radius: 3px; margin-top: 4px; }
+.entry-amounts { text-align: right; flex-shrink: 0; }
+.entry-cost { font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--white); letter-spacing: 1px; }
+.entry-billed { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; color: var(--teal-light); }
+.entry-receipt-thumb { width: 36px; height: 36px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); flex-shrink: 0; cursor: pointer; }
+
+/* ── STATS BAR ── */
+.stats-bar { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.stat-box { background: var(--navy-mid); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; text-align: center; }
+.stat-value { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--teal-light); letter-spacing: 1px; }
+.stat-label { font-family: 'Barlow Condensed', sans-serif; font-size: 10px; color: var(--gray); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+
+/* ── FILTER BAR ── */
+.filter-bar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+.filter-bar input, .filter-bar select { flex: 1; min-width: 120px; font-size: 13px; padding: 8px 10px; }
+.filter-bar select { max-width: 180px; }
+
+/* ── JOB SUMMARY ── */
+.job-summary-block { background: var(--navy-mid); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 8px; }
+.job-summary-header { background: rgba(42,138,122,0.1); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.job-summary-name { font-family: 'Bebas Neue', sans-serif; font-size: 16px; color: var(--teal-light); letter-spacing: 1.5px; }
+.job-summary-total { font-family: 'Bebas Neue', sans-serif; font-size: 16px; color: var(--white); letter-spacing: 1px; }
+.job-summary-body { padding: 10px 14px; border-top: 1px solid var(--border); display: none; }
+.job-summary-body.open { display: block; }
+.job-line { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0; border-bottom: 1px solid var(--border); color: var(--gray-light); }
+.job-line:last-child { border-bottom: none; }
+.job-totals { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border-strong); }
+.job-total-row { display: flex; justify-content: space-between; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; padding: 2px 0; }
+.job-total-row span:first-child { color: var(--gray); }
+.job-total-row span:last-child { color: var(--teal-light); font-weight: 700; }
+
+/* ── EMPTY STATE ── */
+.empty-state { text-align: center; padding: 48px 20px; color: var(--gray); }
+.empty-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.4; }
+.empty-text { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; }
+
+/* ── RECEIPT MODAL ── */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+.modal-overlay.show { display: flex; }
+.modal-img { max-width: 100%; max-height: 80vh; border-radius: var(--radius); object-fit: contain; }
+.modal-close { position: absolute; top: 16px; right: 16px; background: var(--navy-mid); border: 1px solid var(--border-strong); color: var(--white); font-size: 20px; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+/* ── TOAST ── */
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(10px); background: var(--navy-light); border: 1px solid var(--teal); color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-size: 13px; padding: 9px 18px; border-radius: 20px; opacity: 0; transition: all 0.3s; z-index: 998; pointer-events: none; white-space: nowrap; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── PRINT ── */
+@media print {
+  .topbar, .tabs, .btn, .receipt-btns, .filter-bar, .modal-overlay, #addView { display: none !important; }
+  #logView, #jobView { display: block !important; }
+  body { background: #fff; color: #1a1a1a; }
+  .main { padding: 0; max-width: 100%; }
+  .card { background: #f7f4ef; border: 1px solid #ddd; }
+  .entry-card { background: #f7f4ef; border: 1px solid #ddd; break-inside: avoid; }
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+@media (max-width: 520px) {
+  .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+  .stats-bar { grid-template-columns: 1fr 1fr; }
+  .btn-row { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <div class="topbar-brand">⚒ Material Log</div>
+    <div class="topbar-sub">Swedish Hammer LLC</div>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn btn-ghost btn-sm" onclick="exportCSV()">📊 CSV</button>
+    <button class="btn btn-ghost btn-sm" onclick="window.print()">🖨 Print</button>
+    <button class="btn btn-teal btn-sm" onclick="showTab('add')">+ Add Entry</button>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" id="tabLog" onclick="showTab('log')">📋 All Entries</button>
+  <button class="tab" id="tabJob" onclick="showTab('job')">🏗 By Job</button>
+  <button class="tab" id="tabAdd" onclick="showTab('add')">+ New Entry</button>
+</div>
+
+<!-- ══════════════════════════════════════
+     ADD ENTRY VIEW
+══════════════════════════════════════ -->
+<div id="addView" style="display:none;">
+<div class="main">
+
+  <div class="section-label">Purchase Details</div>
+  <div class="card">
+    <div class="form-grid">
+      <div>
+        <label>Date</label>
+        <input type="date" id="entryDate" onchange="autoSave()">
+      </div>
+      <div>
+        <label>Supplier / Store</label>
+        <select id="supplier" onchange="autoSave()">
+          <option value="">Select supplier...</option>
+          <option>Lowe's</option>
+          <option>Home Depot</option>
+          <option>Ace Hardware</option>
+          <option>Menards</option>
+          <option>84 Lumber</option>
+          <option>Fastenal</option>
+          <option>Ferguson</option>
+          <option>Sherwin-Williams</option>
+          <option>Benjamin Moore</option>
+          <option>Amazon</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="full">
+        <label>Item Description</label>
+        <input type="text" id="itemDesc" placeholder="e.g. 2x4x8 studs (qty 20), Schlage B60N deadbolt..." oninput="autoSave()">
+      </div>
+      <div>
+        <label>Category</label>
+        <select id="category" onchange="autoSave()">
+          <option value="">Select...</option>
+          <option>Lumber / Framing</option>
+          <option>Doors &amp; Windows</option>
+          <option>Hardware / Fasteners</option>
+          <option>Drywall / Plaster</option>
+          <option>Paint / Finish</option>
+          <option>Flooring</option>
+          <option>Plumbing</option>
+          <option>Electrical</option>
+          <option>Trim / Millwork</option>
+          <option>Concrete / Masonry</option>
+          <option>Adhesives / Caulk</option>
+          <option>Tools / Equipment</option>
+          <option>Safety / PPE</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label>Job / Client</label>
+        <input type="text" id="jobName" placeholder="e.g. Smith Residence, 123 Main St" list="jobSuggestions" oninput="autoSave()">
+        <datalist id="jobSuggestions"></datalist>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Cost & Markup</div>
+  <div class="card">
+    <div class="form-grid">
+      <div>
+        <label>Actual Cost ($)</label>
+        <div class="price-wrap"><input type="number" id="actualCost" placeholder="0.00" min="0" step="0.01" oninput="autoSave();calcMarkup()"></div>
+      </div>
+      <div>
+        <label>Markup %</label>
+        <input type="number" id="markupPct" value="20" min="0" max="200" step="1" oninput="autoSave();calcMarkup()">
+      </div>
+    </div>
+    <div class="markup-block" id="markupBlock">
+      <div class="markup-row"><span>Actual Cost</span><span id="mCost">$0.00</span></div>
+      <div class="markup-row"><span>Markup (20%)</span><span id="mMarkup">$0.00</span></div>
+      <div class="markup-row total"><span>Bill to Client</span><span id="mTotal">$0.00</span></div>
+    </div>
+    <div style="margin-top:10px;">
+      <label>Notes (optional)</label>
+      <textarea id="entryNotes" rows="2" placeholder="PO number, quantity, dimensions, anything useful..." oninput="autoSave()"></textarea>
+    </div>
+  </div>
+
+  <div class="section-label">Receipt</div>
+  <div class="card">
+    <div class="receipt-btns">
+      <button class="receipt-btn" id="photoBtn" onclick="triggerCamera()">📷 Take Photo</button>
+      <button class="receipt-btn" id="uploadBtn" onclick="triggerUpload()">📁 Upload Image</button>
+      <button class="receipt-btn" id="manualBtn" onclick="toggleManualReceipt()">✏️ Manual Entry</button>
+    </div>
+    <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handleReceiptFile(event)">
+    <input type="file" id="uploadInput" accept="image/*" style="display:none" onchange="handleReceiptFile(event)">
+    <img id="receiptPreview" class="receipt-preview" alt="Receipt">
+    <div id="manualReceiptFields" style="display:none;margin-top:8px;">
+      <div class="form-grid">
+        <div>
+          <label>Receipt #</label>
+          <input type="text" id="receiptNum" placeholder="e.g. 1234-5678" oninput="autoSave()">
+        </div>
+        <div>
+          <label>Payment Method</label>
+          <select id="payMethod" onchange="autoSave()">
+            <option>Lowe's PRO Account</option>
+            <option>Home Depot PRO Card</option>
+            <option>Personal Card</option>
+            <option>Cash</option>
+            <option>Zelle</option>
+            <option>Check</option>
+          </select>
+        </div>
+        <div class="full">
+          <label>Receipt Description / Items</label>
+          <textarea id="receiptDesc" rows="2" placeholder="Line items from receipt..." oninput="autoSave()"></textarea>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-ghost btn-sm" id="clearReceiptBtn" onclick="clearReceipt()" style="display:none;margin-top:8px;">✕ Remove Receipt</button>
+  </div>
+
+  <div class="btn-row" style="margin-top:4px;">
+    <button class="btn btn-teal btn-full" onclick="saveEntry()">Save Entry</button>
+    <button class="btn btn-ghost" onclick="clearForm()">Clear</button>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ALL ENTRIES VIEW
+══════════════════════════════════════ -->
+<div id="logView">
+<div class="main">
+
+  <div class="stats-bar" id="statsBar">
+    <div class="stat-box"><div class="stat-value" id="statTotal">$0.00</div><div class="stat-label">Total Spent</div></div>
+    <div class="stat-box"><div class="stat-value" id="statBilled">$0.00</div><div class="stat-label">Billed to Clients</div></div>
+    <div class="stat-box"><div class="stat-value" id="statCount">0</div><div class="stat-label">Entries</div></div>
+  </div>
+
+  <div class="filter-bar">
+    <input type="text" id="filterSearch" placeholder="Search items, jobs, suppliers..." oninput="renderLog()">
+    <select id="filterJob" onchange="renderLog()"><option value="">All Jobs</option></select>
+    <select id="filterCat" onchange="renderLog()"><option value="">All Categories</option></select>
+  </div>
+
+  <div class="entry-list" id="entryList">
+    <div class="empty-state">
+      <div class="empty-icon">🧾</div>
+      <div class="empty-text">No entries yet — tap + Add Entry to start</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     BY JOB VIEW
+══════════════════════════════════════ -->
+<div id="jobView" style="display:none;">
+<div class="main">
+
+  <div class="stats-bar">
+    <div class="stat-box"><div class="stat-value" id="jobStatJobs">0</div><div class="stat-label">Jobs</div></div>
+    <div class="stat-box"><div class="stat-value" id="jobStatSpent">$0.00</div><div class="stat-label">Total Spent</div></div>
+    <div class="stat-box"><div class="stat-value" id="jobStatBilled">$0.00</div><div class="stat-label">Total Billed</div></div>
+  </div>
+
+  <div id="jobSummaryList">
+    <div class="empty-state">
+      <div class="empty-icon">🏗</div>
+      <div class="empty-text">No jobs yet</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- RECEIPT MODAL -->
+<div class="modal-overlay" id="receiptModal" onclick="closeModal()">
+  <button class="modal-close" onclick="closeModal()">✕</button>
+  <img class="modal-img" id="modalImg" src="" alt="Receipt">
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════
+// STATE
+// ══════════════════════════════════════
+const STORAGE_KEY = 'sh_material_log';
+let entries = [];
+let receiptDataURL = null;
+let manualReceiptOpen = false;
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+window.onload = () => {
+  loadEntries();
+  document.getElementById('entryDate').value = new Date().toISOString().split('T')[0];
+  document.getElementById('markupPct').value = '20';
+  calcMarkup();
+  renderLog();
+  renderJobView();
+  populateJobSuggestions();
+};
+
+// ══════════════════════════════════════
+// TABS
+// ══════════════════════════════════════
+function showTab(tab) {
+  ['log','job','add'].forEach(t => {
+    document.getElementById(t + 'View').style.display = t === tab ? 'block' : 'none';
+    const tabEl = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1));
+    if (tabEl) tabEl.classList.toggle('active', t === tab);
+  });
+  if (tab === 'log') { renderLog(); }
+  if (tab === 'job') { renderJobView(); }
+}
+
+// ══════════════════════════════════════
+// MARKUP CALC
+// ══════════════════════════════════════
+function calcMarkup() {
+  const cost = parseFloat(document.getElementById('actualCost').value) || 0;
+  const pct = parseFloat(document.getElementById('markupPct').value) || 0;
+  const markup = cost * (pct / 100);
+  const total = cost + markup;
+  document.getElementById('mCost').textContent = fmtMoney(cost);
+  document.getElementById('mMarkup').textContent = fmtMoney(markup) + ' (' + pct + '%)';
+  document.getElementById('mTotal').textContent = fmtMoney(total);
+}
+
+// ══════════════════════════════════════
+// RECEIPT HANDLING
+// ══════════════════════════════════════
+function triggerCamera() { document.getElementById('cameraInput').click(); }
+function triggerUpload() { document.getElementById('uploadInput').click(); }
+
+function handleReceiptFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  // Compress to max 800px wide for storage efficiency
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const maxW = 800;
+      const scale = Math.min(1, maxW / img.width);
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      receiptDataURL = canvas.toDataURL('image/jpeg', 0.75);
+      const preview = document.getElementById('receiptPreview');
+      preview.src = receiptDataURL;
+      preview.classList.add('show');
+      document.getElementById('photoBtn').classList.add('has-data');
+      document.getElementById('uploadBtn').classList.add('has-data');
+      document.getElementById('clearReceiptBtn').style.display = 'inline-block';
+      autoSave();
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+  e.target.value = '';
+}
+
+function toggleManualReceipt() {
+  manualReceiptOpen = !manualReceiptOpen;
+  document.getElementById('manualReceiptFields').style.display = manualReceiptOpen ? 'block' : 'none';
+  document.getElementById('manualBtn').classList.toggle('has-data', manualReceiptOpen);
+}
+
+function clearReceipt() {
+  receiptDataURL = null;
+  const preview = document.getElementById('receiptPreview');
+  preview.src = '';
+  preview.classList.remove('show');
+  document.getElementById('photoBtn').classList.remove('has-data');
+  document.getElementById('uploadBtn').classList.remove('has-data');
+  document.getElementById('clearReceiptBtn').style.display = 'none';
+  autoSave();
+}
+
+// ══════════════════════════════════════
+// SAVE ENTRY
+// ══════════════════════════════════════
+function saveEntry() {
+  const desc = document.getElementById('itemDesc').value.trim();
+  const cost = parseFloat(document.getElementById('actualCost').value);
+  const date = document.getElementById('entryDate').value;
+  if (!desc) { toast('Enter item description'); return; }
+  if (!date) { toast('Select a date'); return; }
+  if (isNaN(cost) || cost < 0) { toast('Enter a valid cost'); return; }
+
+  const markupPct = parseFloat(document.getElementById('markupPct').value) || 0;
+  const billedAmt = cost * (1 + markupPct / 100);
+
+  const entry = {
+    id: 'mat_' + Date.now(),
+    date,
+    supplier: document.getElementById('supplier').value,
+    desc,
+    category: document.getElementById('category').value,
+    job: document.getElementById('jobName').value.trim(),
+    cost,
+    markupPct,
+    billed: billedAmt,
+    notes: document.getElementById('entryNotes').value.trim(),
+    receipt: receiptDataURL,
+    receiptNum: document.getElementById('receiptNum').value.trim(),
+    payMethod: document.getElementById('payMethod').value,
+    receiptDesc: document.getElementById('receiptDesc').value.trim(),
+    manualReceipt: manualReceiptOpen,
+    created: new Date().toISOString()
+  };
+
+  entries.unshift(entry);
+  persistEntries();
+  populateJobSuggestions();
+  clearForm();
+  showTab('log');
+  toast('Entry saved');
+}
+
+// ══════════════════════════════════════
+// DELETE ENTRY
+// ══════════════════════════════════════
+function deleteEntry(id) {
+  if (!confirm('Delete this entry?')) return;
+  entries = entries.filter(e => e.id !== id);
+  // Clean up orphaned receipt image key
+  try { localStorage.removeItem('sh_mat_img_' + id); } catch(e) {}
+  persistEntries();
+  renderLog();
+  renderJobView();
+  toast('Entry deleted');
+}
+
+// ══════════════════════════════════════
+// CLEAR FORM
+// ══════════════════════════════════════
+function clearForm() {
+  ['itemDesc','jobName','entryNotes','receiptNum','receiptDesc'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('supplier').value = '';
+  document.getElementById('category').value = '';
+  document.getElementById('actualCost').value = '';
+  document.getElementById('markupPct').value = '20';
+  document.getElementById('entryDate').value = new Date().toISOString().split('T')[0];
+  clearReceipt();
+  if (manualReceiptOpen) toggleManualReceipt();
+  calcMarkup();
+}
+
+// ══════════════════════════════════════
+// AUTO SAVE (draft)
+// ══════════════════════════════════════
+function autoSave() {
+  try {
+    const draft = {
+      date: document.getElementById('entryDate').value,
+      supplier: document.getElementById('supplier').value,
+      desc: document.getElementById('itemDesc').value,
+      category: document.getElementById('category').value,
+      job: document.getElementById('jobName').value,
+      cost: document.getElementById('actualCost').value,
+      markupPct: document.getElementById('markupPct').value,
+      notes: document.getElementById('entryNotes').value,
+      receiptNum: document.getElementById('receiptNum').value,
+      payMethod: document.getElementById('payMethod').value,
+      receiptDesc: document.getElementById('receiptDesc').value,
+    };
+    sessionStorage.setItem('sh_mat_draft', JSON.stringify(draft));
+  } catch(e) {}
+}
+
+// ══════════════════════════════════════
+// PERSIST / LOAD
+// ══════════════════════════════════════
+function persistEntries() {
+  try {
+    // Store receipts separately to avoid localStorage overflow
+    const toStore = entries.map(e => {
+      if (e.receipt) {
+        try { localStorage.setItem('sh_mat_img_' + e.id, e.receipt); } catch(err) {}
+        const copy = Object.assign({}, e);
+        delete copy.receipt;
+        return copy;
+      }
+      return e;
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(toStore));
+  } catch(e) { console.warn('Storage error:', e); }
+}
+
+function loadEntries() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    entries = JSON.parse(raw);
+    if (!Array.isArray(entries)) entries = [];
+    // Rehydrate receipt images
+    entries.forEach(e => {
+      if (!e.receipt) {
+        const img = localStorage.getItem('sh_mat_img_' + e.id);
+        if (img) e.receipt = img;
+      }
+    });
+  } catch(e) { entries = []; }
+}
+
+// ══════════════════════════════════════
+// RENDER LOG VIEW
+// ══════════════════════════════════════
+function renderLog() {
+  const search = (document.getElementById('filterSearch').value || '').toLowerCase();
+  const jobFilter = document.getElementById('filterJob').value;
+  const catFilter = document.getElementById('filterCat').value;
+
+  let filtered = entries.filter(e => {
+    const matchSearch = !search ||
+      e.desc.toLowerCase().includes(search) ||
+      (e.job || '').toLowerCase().includes(search) ||
+      (e.supplier || '').toLowerCase().includes(search) ||
+      (e.notes || '').toLowerCase().includes(search);
+    const matchJob = !jobFilter || e.job === jobFilter;
+    const matchCat = !catFilter || e.category === catFilter;
+    return matchSearch && matchJob && matchCat;
+  });
+
+  // Stats
+  const totalSpent = entries.reduce((s, e) => s + (e.cost || 0), 0);
+  const totalBilled = entries.reduce((s, e) => s + (e.billed || 0), 0);
+  document.getElementById('statTotal').textContent = fmtMoney(totalSpent);
+  document.getElementById('statBilled').textContent = fmtMoney(totalBilled);
+  document.getElementById('statCount').textContent = entries.length;
+
+  // Populate filter dropdowns
+  const jobs = [...new Set(entries.map(e => e.job).filter(Boolean))].sort();
+  const cats = [...new Set(entries.map(e => e.category).filter(Boolean))].sort();
+  const jobSel = document.getElementById('filterJob');
+  const catSel = document.getElementById('filterCat');
+  const curJob = jobSel.value;
+  const curCat = catSel.value;
+  jobSel.innerHTML = '<option value="">All Jobs</option>' + jobs.map(j => `<option ${j===curJob?'selected':''}>${escHtml(j)}</option>`).join('');
+  catSel.innerHTML = '<option value="">All Categories</option>' + cats.map(c => `<option ${c===curCat?'selected':''}>${escHtml(c)}</option>`).join('');
+
+  const list = document.getElementById('entryList');
+  if (filtered.length === 0) {
+    list.innerHTML = `<div class="empty-state"><div class="empty-icon">🧾</div><div class="empty-text">${entries.length ? 'No matching entries' : 'No entries yet — tap + Add Entry to start'}</div></div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(e => {
+    const catIcon = getCatIcon(e.category);
+    const dateStr = e.date ? new Date(e.date + 'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) : '—';
+    const meta = [e.supplier, e.category, dateStr].filter(Boolean).join(' · ');
+    const thumbHtml = e.receipt ? `<img class="entry-receipt-thumb" src="${e.receipt}" onclick="openModal('${e.id}')" title="View receipt">` : '';
+    return `<div class="entry-card">
+      <div class="entry-icon">${catIcon}</div>
+      <div class="entry-body">
+        <div class="entry-item">${escHtml(e.desc)}</div>
+        <div class="entry-meta">${escHtml(meta)}</div>
+        ${e.job ? `<div class="entry-job">${escHtml(e.job)}</div>` : ''}
+        ${e.notes ? `<div class="entry-meta" style="margin-top:4px;font-style:italic;">${escHtml(e.notes)}</div>` : ''}
+      </div>
+      ${thumbHtml}
+      <div class="entry-amounts">
+        <div class="entry-cost">${fmtMoney(e.cost)}</div>
+        <div class="entry-billed">Bill: ${fmtMoney(e.billed)}</div>
+        <button class="btn btn-danger btn-sm" onclick="deleteEntry('${e.id}')" style="margin-top:6px;">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════
+// RENDER JOB VIEW
+// ══════════════════════════════════════
+function renderJobView() {
+  const jobMap = {};
+  entries.forEach(e => {
+    const job = e.job || '(No Job)';
+    if (!jobMap[job]) jobMap[job] = [];
+    jobMap[job].push(e);
+  });
+
+  const jobs = Object.keys(jobMap).sort();
+  const totalSpent = entries.reduce((s, e) => s + (e.cost || 0), 0);
+  const totalBilled = entries.reduce((s, e) => s + (e.billed || 0), 0);
+
+  document.getElementById('jobStatJobs').textContent = jobs.length;
+  document.getElementById('jobStatSpent').textContent = fmtMoney(totalSpent);
+  document.getElementById('jobStatBilled').textContent = fmtMoney(totalBilled);
+
+  const list = document.getElementById('jobSummaryList');
+  if (jobs.length === 0) {
+    list.innerHTML = `<div class="empty-state"><div class="empty-icon">🏗</div><div class="empty-text">No jobs yet</div></div>`;
+    return;
+  }
+
+  list.innerHTML = jobs.map(job => {
+    const items = jobMap[job];
+    const spent = items.reduce((s, e) => s + (e.cost || 0), 0);
+    const billed = items.reduce((s, e) => s + (e.billed || 0), 0);
+    const profit = billed - spent;
+    const safeId = job.replace(/[^a-zA-Z0-9]/g, '_');
+    return `<div class="job-summary-block">
+      <div class="job-summary-header" onclick="toggleJobSummary('${safeId}')">
+        <div class="job-summary-name">${escHtml(job)}</div>
+        <div class="job-summary-total">${fmtMoney(spent)}</div>
+      </div>
+      <div class="job-summary-body" id="jsb_${safeId}">
+        ${items.map(e => {
+          const dateStr = e.date ? new Date(e.date + 'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}) : '—';
+          return `<div class="job-line"><span>${escHtml(e.desc)} <span style="color:var(--gray);font-size:11px;">${dateStr}</span></span><span>${fmtMoney(e.cost)}</span></div>`;
+        }).join('')}
+        <div class="job-totals">
+          <div class="job-total-row"><span>Total Cost</span><span>${fmtMoney(spent)}</span></div>
+          <div class="job-total-row"><span>Billed to Client</span><span>${fmtMoney(billed)}</span></div>
+          <div class="job-total-row"><span>Markup Earned</span><span style="color:var(--green);">${fmtMoney(profit)}</span></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleJobSummary(id) {
+  const el = document.getElementById('jsb_' + id);
+  if (el) el.classList.toggle('open');
+}
+
+// ══════════════════════════════════════
+// RECEIPT MODAL
+// ══════════════════════════════════════
+function openModal(entryId) {
+  const entry = entries.find(e => e.id === entryId);
+  if (!entry || !entry.receipt) return;
+  document.getElementById('modalImg').src = entry.receipt;
+  document.getElementById('receiptModal').classList.add('show');
+}
+function closeModal() {
+  document.getElementById('receiptModal').classList.remove('show');
+  document.getElementById('modalImg').src = '';
+}
+
+// ══════════════════════════════════════
+// CSV EXPORT
+// ══════════════════════════════════════
+function exportCSV() {
+  if (entries.length === 0) { toast('No entries to export'); return; }
+  const headers = ['Date','Supplier','Description','Category','Job','Cost','Markup %','Billed','Notes','Receipt #','Payment Method'];
+  const rows = entries.map(e => [
+    e.date || '',
+    e.supplier || '',
+    e.desc || '',
+    e.category || '',
+    e.job || '',
+    (e.cost || 0).toFixed(2),
+    (e.markupPct || 0).toFixed(1),
+    (e.billed || 0).toFixed(2),
+    e.notes || '',
+    e.receiptNum || '',
+    e.payMethod || ''
+  ].map(v => '"' + String(v).replace(/"/g, '""') + '"').join(','));
+
+  const csv = [headers.join(','), ...rows].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const today = new Date().toISOString().split('T')[0];
+  a.href = url;
+  a.download = 'sh-materials-' + today + '.csv';
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 500);
+  toast('CSV exported');
+}
+
+// ══════════════════════════════════════
+// JOB SUGGESTIONS
+// ══════════════════════════════════════
+function populateJobSuggestions() {
+  const jobs = [...new Set(entries.map(e => e.job).filter(Boolean))].sort();
+  document.getElementById('jobSuggestions').innerHTML = jobs.map(j => `<option value="${escHtml(j)}">`).join('');
+}
+
+// ══════════════════════════════════════
+// UTILITIES
+// ══════════════════════════════════════
+function getCatIcon(cat) {
+  const icons = {
+    'Lumber / Framing': '🪵',
+    'Doors & Windows': '🚪',
+    'Hardware / Fasteners': '🔩',
+    'Drywall / Plaster': '🧱',
+    'Paint / Finish': '🎨',
+    'Flooring': '🏠',
+    'Plumbing': '🔧',
+    'Electrical': '⚡',
+    'Trim / Millwork': '📐',
+    'Concrete / Masonry': '🏗',
+    'Adhesives / Caulk': '🔫',
+    'Tools / Equipment': '🔨',
+    'Safety / PPE': '🦺',
+    'Other': '📦'
+  };
+  return icons[cat] || '📦';
+}
+
+function fmtMoney(n) {
+  return '$' + (parseFloat(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+function escHtml(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+var _tt = null;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  if (_tt) clearTimeout(_tt);
+  _tt = setTimeout(() => { t.classList.remove('show'); _tt = null; }, 2800);
+}
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw-matlog.js').catch(() => {});
+</script>
+</body>
+</html>
